@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { sanitizePlainText } from "@/lib/sanitize";
+
+export { sanitizePlainText };
 
 export const EVENT_CATEGORIES = [
   "Workshop",
@@ -6,14 +9,6 @@ export const EVENT_CATEGORIES = [
   "Seminar",
   "Hackathon",
 ] as const;
-
-export function sanitizePlainText(value: string): string {
-  return value
-    .replace(/[\u0000-\u001F\u007F]/g, " ")
-    .replace(/[<>]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 export const rsvpSchema = z.object({
   eventId: z.string().trim().min(1, "Event ID is required"),
