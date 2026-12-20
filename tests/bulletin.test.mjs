@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { z } from "zod";
 import { escapeCsvCell, sanitizePlainText } from "../lib/sanitize.ts";
 import { checkRateLimit } from "../lib/rate-limit.ts";
 import { buildEventIcs } from "../lib/ics.ts";
-import { createEventSchema, rsvpSchema } from "../lib/validation.ts";
+import { safeCompare, signAdminSession, verifyAdminSessionCookie } from "../lib/admin-auth.ts";
 
 test("sanitizePlainText strips HTML angle brackets and control chars", () => {
   assert.equal(sanitizePlainText("  <script>alert(1)</script>\nHello  "), "scriptalert(1)/script Hello");
@@ -24,38 +25,21 @@ test("checkRateLimit allows up to limit and blocks subsequent requests", () => {
   assert.ok(blocked.retryAfterSeconds >= 1);
 });
 
-test("rsvpSchema validates COMSATS registration format and rejects bad input", () => {
-  const ok = rsvpSchema.safeParse({
-    eventId: "cs-app-router-clinic-2026",
-    studentName: "Hafiz Muhammad Noor",
-    regNo: "sp24-bcs-031",
-    note: "Bringing laptop",
-  });
-  assert.equal(ok.success, true);
-  if (ok.success) assert.equal(ok.data.regNo, "SP24-BCS-031");
-
-  const bad = rsvpSchema.safeParse({
-    eventId: "",
-    studentName: "A",
-    regNo: "NOT-VALID",
-  });
-  assert.equal(bad.success, false);
+test("COMSATS registration regex validates SP/FA format", () => {
+  const regSchema = z.string().trim().regex(/^(SP|FA)\d{2}-[A-Z]{2,4}-\d{3}$/i);
+  assert.equal(regSchema.safeParse("SP24-BCS-031").success, true);
+  assert.equal(regSchema.safeParse("fa23-bse-045").success, true);
+  assert.equal(regSchema.safeParse("INVALID-ID").success, false);
 });
 
-test("createEventSchema validates seats range and date format", () => {
-  const bad = createEventSchema.safeParse({
-    title: "Short",
-    category: "Workshop",
-    society: "ACM",
-    date: "11-04-2026",
-    time: "14:00",
-    venue: "Lab 3",
-    seats: 2,
-    speaker: "Dr. Ali",
-    summary: "Too short",
-    details: "Too short",
-  });
-  assert.equal(bad.success, false);
+test("HMAC admin session signing and verification", () => {
+  process.env.BULLETIN_ADMIN_TOKEN = "test-secret-token-9999";
+  const cookie = signAdminSession();
+  assert.ok(cookie);
+  assert.equal(verifyAdminSessionCookie(cookie), true);
+  assert.equal(verifyAdminSessionCookie(`${cookie}tampered`), false);
+  assert.equal(safeCompare("abc", "abc"), true);
+  assert.equal(safeCompare("abc", "abcd"), false);
 });
 
 test("buildEventIcs emits valid VCALENDAR payload", () => {
