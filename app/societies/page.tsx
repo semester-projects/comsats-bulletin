@@ -1,4 +1,5 @@
-import { getAllSocieties } from "@/lib/data";
+import SocietyDirectory from "@/components/SocietyDirectory";
+import { getAllEvents, getAllSocieties } from "@/lib/data";
 
 export const metadata = {
   title: "Societies — COMSATS Bulletin",
@@ -6,6 +7,11 @@ export const metadata = {
 
 export default function SocietiesPage() {
   const societies = getAllSocieties();
+  const events = getAllEvents();
+  const eventCounts: Record<string, number> = {};
+  for (const ev of events) {
+    eventCounts[ev.society] = (eventCounts[ev.society] ?? 0) + 1;
+  }
 
   return (
     <div>
@@ -19,45 +25,7 @@ export default function SocietiesPage() {
         </p>
       </header>
 
-      <ul className="divide-y divide-[var(--color-rule)] border-b hairline">
-        {societies.map((soc) => (
-          <li
-            key={soc.slug}
-            className="py-6 grid grid-cols-1 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-6"
-          >
-            <div>
-              <h2 className="font-display text-[24px] font-medium text-[var(--color-ink)]">
-                {soc.name}
-              </h2>
-              <p className="mt-1 text-[13px] font-medium text-[var(--color-accent)]">
-                {soc.focus}
-              </p>
-              <p className="mt-2.5 text-[14px] leading-relaxed text-[var(--color-ink-secondary)] max-w-[60ch]">
-                {soc.description}
-              </p>
-            </div>
-
-            <dl className="grid grid-cols-2 gap-3 text-[13px] content-start">
-              <div>
-                <dt className="text-[var(--color-ink-muted)]">Founded</dt>
-                <dd className="mt-0.5 font-mono-tab text-[var(--color-ink)]">{soc.founded}</dd>
-              </div>
-              <div>
-                <dt className="text-[var(--color-ink-muted)]">Members</dt>
-                <dd className="mt-0.5 font-mono-tab text-[var(--color-ink)]">{soc.members}</dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="text-[var(--color-ink-muted)]">Student lead</dt>
-                <dd className="mt-0.5 text-[var(--color-ink)]">{soc.lead}</dd>
-              </div>
-              <div className="col-span-2">
-                <dt className="text-[var(--color-ink-muted)]">Weekly meeting</dt>
-                <dd className="mt-0.5 text-[var(--color-ink)]">{soc.meetingDay}</dd>
-              </div>
-            </dl>
-          </li>
-        ))}
-      </ul>
+      <SocietyDirectory societies={societies} eventCounts={eventCounts} />
     </div>
   );
 }
