@@ -1,0 +1,158 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import type { CampusEvent } from "@/lib/data";
+
+const CATEGORIES = ["All", "Workshop", "Competition", "Seminar", "Hackathon"] as const;
+
+export default function EventDirectory({ events }: { events: CampusEvent[] }) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
+  const [savedIds, setSavedIds] = useState<string[]>([]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return events.filter((ev) => {
+      const matchCat = category === "All" || ev.category === category;
+      const matchQuery =
+        !q ||
+        ev.title.toLowerCase().includes(q) ||
+        ev.society.toLowerCase().includes(q) ||
+        ev.venue.toLowerCase().includes(q) ||
+        ev.speaker.toLowerCase().includes(q);
+      return matchCat && matchQuery;
+    });
+  }, [events, query, category]);
+
+  function toggleSave(id: string) {
+    setSavedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
+    );
+  }
+
+  return (
+    <section aria-label="Interactive event filter">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b hairline">
+        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter by category">
+          {CATEGORIES.map((cat) => {
+            const active = category === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setCategory(cat)}
+                className={`px-3.5 py-2 text-[13px] font-medium rounded-[6px] border whitespace-nowrap transition-colors ${
+                  active
+                    ? "bg-[var(--color-ink)] text-[var(--color-surface)] border-[var(--color-ink)]"
+                    : "bg-[var(--color-surface)] text-[var(--color-ink-secondary)] border-[var(--color-rule)] hover:border-[var(--color-ink-secondary)]"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <label htmlFor="event-search" className="sr-only">
+            Search events
+          </label>
+          <input
+            id="event-search"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search title, society, venue"
+            className="w-full sm:w-[260px] px-3 py-2 text-[14px] rounded-[6px] border hairline bg-[var(--color-surface)] text-[var(--color-ink)] placeholder:text-[var(--color-ink-muted)]"
+          />
+          <span className="font-mono-tab text-[12px] text-[var(--color-ink-muted)] whitespace-nowrap">
+            {filtered.length} shown · {savedIds.length} saved
+          </span>
+        </div>
+      </div>
+
+      {filtered.length === 0 ? (
+        <div className="py-12 border-b hairline text-[var(--color-ink-secondary)]">
+          <p className="text-[15px]">No campus events match “{query}” in {category}.</p>
+          <button
+            type="button"
+            onClick={() => {
+              setQuery("");
+              setCategory("All");
+            }}
+            className="mt-3 btn-quiet"
+          >
+            Reset filters
+          </button>
+        </div>
+      ) : (
+        <ul className="divide-y divide-[var(--color-rule)] border-b hairline">
+          {filtered.map((ev) => {
+            const isSaved = savedIds.includes(ev.id);
+            const seatsLeft = Math.max(0, ev.seats - ev.registered);
+            return (
+              <li
+                key={ev.id}
+                className="py-5 grid grid-cols-1 md:grid-cols-[140px_minmax(0,1fr)_180px] gap-4 items-start"
+              >
+                <div className="font-mono-tab text-[13px] text-[var(--color-ink-secondary)]">
+                  <div className="text-[var(--color-ink)] font-medium">{ev.date}</div>
+                  <div className="mt-0.5 text-[12px] text-[var(--color-ink-muted)]">{ev.time}</div>
+                  <div className="mt-2 inline-block text-[12px] text-[var(--color-accent)] font-medium">
+                    {ev.category}
+                  </div>
+                </div>
+
+                <div className="min-w-0">
+                  <h3 className="font-display text-[22px] leading-snug font-medium text-[var(--color-ink)]">
+                    <Link
+                      href={`/events/${ev.id}`}
+                      className="hover:text-[var(--color-accent)] transition-colors"
+                    >
+                      {ev.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-[var(--color-ink-secondary)] max-w-[66ch]">
+                    {ev.summary}
+                  </p>
+                  <p className="mt-2 text-[13px] text-[var(--color-ink-muted)]">
+                    {ev.society} · {ev.venue}
+                  </p>
+                </div>
+
+                <div className="flex md:flex-col items-center md:items-end justify-between gap-2.5">
+                  <span className="font-mono-tab text-[12px] text-[var(--color-ink-muted)]">
+                    {seatsLeft} of {ev.seats} seats open
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleSave(ev.id)}
+                      aria-pressed={isSaved}
+                      className={`px-3 py-1.5 text-[13px] font-medium rounded-[6px] border whitespace-nowrap transition-colors ${
+                        isSaved
+                          ? "bg-[var(--color-accent-soft)] text-[var(--color-accent)] border-[var(--color-accent)]"
+                          : "bg-[var(--color-surface)] text-[var(--color-ink-secondary)] border-[var(--color-rule)] hover:border-[var(--color-ink-secondary)]"
+                      }`}
+                    >
+                      {isSaved ? "Saved" : "Save"}
+                    </button>
+                    <Link
+                      href={`/events/${ev.id}`}
+                      className="px-3 py-1.5 text-[13px] font-medium rounded-[6px] bg-[var(--color-ink)] text-[var(--color-surface)] hover:bg-[var(--color-accent)] whitespace-nowrap transition-colors"
+                    >
+                      Details
+                    </Link>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+  );
+}

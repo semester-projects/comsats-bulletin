@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "acm-comsats",
+    "name": "ACM COMSATS Student Chapter",
+    "focus": "Algorithms, Web Engineering, Systems",
+    "founded": 2011,
+    "members": 420,
+    "lead": "Usman Riaz (FA23-BCS-112)",
+    "meetingDay": "Wednesdays, 14:00 · CS Block",
+    "description": "Runs weekly engineering clinics, competitive programming ladders, and the annual COMSATS Software Exhibition."
+  },
+  {
+    "slug": "cyber-security-society",
+    "name": "COMSATS Cyber Security Society",
+    "focus": "Application Security, CTFs, Network Defense",
+    "founded": 2018,
+    "members": 265,
+    "lead": "Hira Naveed (SP24-BCY-019)",
+    "meetingDay": "Mondays, 15:00 · Security Lab 2",
+    "description": "Organizes hands-on OWASP labs, blue-team tabletop exercises, and inter-university Capture-the-Flag tournaments."
+  },
+  {
+    "slug": "ieee-cs-comsats",
+    "name": "IEEE Computer Society COMSATS",
+    "focus": "Distributed Systems, Research Papers, Hardware",
+    "founded": 2014,
+    "members": 310,
+    "lead": "Saadullah Khan (FA23-BCE-044)",
+    "meetingDay": "Thursdays, 15:30 · Faculty Block B",
+    "description": "Hosts bi-weekly systems paper reading groups, embedded labs, and undergraduate research symposiums."
+  },
+  {
+    "slug": "design-hci-collective",
+    "name": "COMSATS Design & HCI Collective",
+    "focus": "Interface Craft, Typography, Accessibility",
+    "founded": 2021,
+    "members": 148,
+    "lead": "Mariam Javed (SP24-BSE-088)",
+    "meetingDay": "Tuesdays, 13:00 · Studio 2",
+    "description": "Bridges software engineering and visual design through weekly interface critiques, usability studies, and design-system workshops."
+  },
+  {
+    "slug": "gdg-campus-comsats",
+    "name": "Google Developer Group on Campus COMSATS",
+    "focus": "Open Source, Cloud Native, Web Platform",
+    "founded": 2019,
+    "members": 390,
+    "lead": "Daniyal Mehmood (SP24-BCS-074)",
+    "meetingDay": "Fridays, 14:30 · Library Commons",
+    "description": "Connects student builders through open-source contribution sprints, cloud study jams, and demo days."
+  }
+]
