@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { sanitizePlainText } from "@/lib/sanitize";
+import { sanitizePlainText } from "./sanitize";
 
 export { sanitizePlainText };
 
