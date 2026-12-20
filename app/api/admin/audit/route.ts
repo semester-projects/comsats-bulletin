@@ -1,31 +1,25 @@
-import crypto from "node:crypto";
 import { NextResponse } from "next/server";
-import { listRsvps } from "@/lib/data";
-
-function tokensMatch(provided: string, expected: string): boolean {
-  const a = Buffer.from(provided, "utf8");
-  const b = Buffer.from(expected, "utf8");
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(a, b);
-}
+import { isAdminRequest } from "@/lib/admin-auth";
+import { apiError } from "@/lib/api-errors";
+import { getAllEvents, listRsvps } from "@/lib/data";
 
 export async function GET(request: Request) {
-  const expectedToken = process.env.BULLETIN_ADMIN_TOKEN;
-  const authHeader = request.headers.get("authorization") ?? "";
-  const providedToken = authHeader.startsWith("Bearer ")
-    ? authHeader.slice(7).trim()
-    : "";
-
-  if (!expectedToken || !providedToken || !tokensMatch(providedToken, expectedToken)) {
-    return NextResponse.json(
-      { error: "Unauthorized: valid admin bearer token required." },
-      { status: 401 },
-    );
+  if (!isAdminRequest(request)) {
+    return apiError(401, "Unauthorized: valid organizer session or bearer token required.");
   }
 
-  return NextResponse.json({
-    scope: "admin-audit",
-    totalRsvps: listRsvps().length,
-    records: listRsvps(),
-  });
+  const events = getAllEvents();
+  const records = listRsvps();
+
+  return NextResponse.json(
+    {
+      ok: true,
+      scope: "admin-audit",
+      totalEvents: events.length,
+      totalRsvps: records.length,
+      events,
+      records,
+    },
+    { headers: { "Cache-Control": "no-store" } },
+  );
 }
