@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import SiteNav from "@/components/SiteNav";
 import { getServerEdition } from "@/lib/data";
 import "./globals.css";
 
@@ -23,9 +24,15 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://comsats-bulletin.vercel.app"),
   title: "COMSATS Bulletin — Campus Events & Societies",
   description:
     "Department of Computer Science campus events, workshops, and technical society directory at COMSATS University Islamabad.",
+  alternates: {
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
 };
 
 export default function RootLayout({
@@ -41,6 +48,10 @@ export default function RootLayout({
       className={`${newsreader.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen flex flex-col">
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+
         {/* N6 Broadsheet Masthead */}
         <header className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 pt-6 pb-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 text-[13px] text-[var(--color-ink-muted)] font-mono-tab">
@@ -63,21 +74,11 @@ export default function RootLayout({
               </p>
             </div>
 
-            <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-6 text-[14px] font-medium">
-              <Link href="/" className="whitespace-nowrap hover:text-[var(--color-accent)] transition-colors">
-                Front page
-              </Link>
-              <Link href="/events" className="whitespace-nowrap hover:text-[var(--color-accent)] transition-colors">
-                Events
-              </Link>
-              <Link href="/societies" className="whitespace-nowrap hover:text-[var(--color-accent)] transition-colors">
-                Societies
-              </Link>
-            </nav>
+            <SiteNav />
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-6">
+        <main id="main-content" className="flex-1 w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-6">
           {children}
         </main>
 
@@ -90,7 +91,10 @@ export default function RootLayout({
                 COMSATS Bulletin
               </p>
               <p className="mt-0.5 text-[var(--color-ink-muted)]">
-                CSC337 Advanced Web Technologies · Next.js App Router
+                CSC337 Advanced Web Technologies ·{" "}
+                <a href="/feed.xml" className="underline hover:text-[var(--color-accent)]">
+                  RSS feed
+                </a>
               </p>
             </div>
 
