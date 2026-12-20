@@ -73,12 +73,6 @@ export default function RootLayout({
               <Link href="/societies" className="whitespace-nowrap hover:text-[var(--color-accent)] transition-colors">
                 Societies
               </Link>
-              <Link
-                href="/api/events"
-                className="whitespace-nowrap font-mono-tab text-[13px] text-[var(--color-ink-secondary)] hover:text-[var(--color-accent)] transition-colors"
-              >
-                JSON feed
-              </Link>
             </nav>
           </div>
         </header>
