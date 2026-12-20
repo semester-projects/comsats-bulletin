@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# COMSATS Bulletin
 
-## Getting Started
+Campus events, workshops, and technical society directory for Computer Science students at COMSATS University Islamabad. Built with Next.js 16 (App Router), TypeScript, Tailwind CSS v4, and Zod.
 
-First, run the development server:
+- **Live deployment:** https://comsats-bulletin.vercel.app
+- **Author:** Hafiz Muhammad Noor (`SP24-BCS-031`, Section `BCS-6A`)
+- **Course:** CSC337 Advanced Web Technologies
+
+## Features
+
+- **Real event publishing (`/submit`):** Create and publish campus events with client and server-side Zod validation, persisted to a file-backed runtime store (`/tmp` on serverless).
+- **Interactive directory (`/`, `/events`):** Category tabs, saved-only bookmarks persisted in `localStorage`, URL-synced query filters, sort by date or open seats, and `/` keyboard focus shortcut.
+- **Dynamic event pages (`/events/[id]`):** Live seat capacity tracking, duplicate registration prevention per COMSATS ID, instant RSVP cancellation, clipboard share, and `.ics` calendar export.
+- **Organizer desk (`/admin`):** HMAC-signed `HttpOnly` cookie session authentication (`POST/DELETE /api/admin/session`), RSVP audit log, event deletion, and formula-safe CSV export (`GET /api/admin/export`).
+- **Syndication & operations:** RSS 2.0 feed (`/feed.xml`), `sitemap.xml`, `robots.txt`, and runtime health check (`/api/health`).
+
+## Security Controls
+
+1. **HTTP Security Headers (`next.config.ts`):** `Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Strict-Transport-Security`, `Permissions-Policy`, and `poweredByHeader: false`.
+2. **Defense-in-Depth Route Handler Auth (`lib/admin-auth.ts`):** Every `/api/admin/*` and `DELETE /api/events/[id]` handler verifies either a signed `HttpOnly` session cookie or `Bearer` token with `crypto.timingSafeEqual` inside the handler itself.
+3. **Strict Input Validation & Sanitization (`lib/validation.ts`, `lib/sanitize.ts`):** Zod schemas enforce COMSATS registration formats, length bounds, HTML angle-bracket stripping, and CSV formula-injection neutralization.
+4. **Sliding-Window Rate Limiting (`lib/rate-limit.ts`):** Protects `POST /api/rsvp`, `POST /api/events`, and `POST /api/admin/session` with HTTP `429` + `Retry-After`.
+
+## Local Setup
 
 ```bash
+npm install
+cp .env.example .env.local # or set CAMPUS_EDITION and BULLETIN_ADMIN_TOKEN
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables (server-only, never committed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Description |
+| --- | --- |
+| `CAMPUS_EDITION` | Edition label rendered in the masthead and API metadata |
+| `BULLETIN_ADMIN_TOKEN` | Secret token required for `/admin` sign-in and admin API endpoints |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Verification
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+node --test tests/bulletin.test.mjs
+npm run build
+```
