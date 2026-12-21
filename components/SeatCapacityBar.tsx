@@ -12,11 +12,11 @@ export default function SeatCapacityBar({
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between text-[12px] font-mono-tab text-[var(--color-ink-muted)]">
-        <span>
-          {open === 0 ? "Session full" : `${open} of ${seats} seats open`}
+      <div className="flex items-center justify-between gap-3 text-[12px] font-mono-tab text-[var(--color-ink-muted)]">
+        <span className="whitespace-nowrap">
+          {open === 0 ? "Session full" : `${open} / ${seats} open`}
         </span>
-        <span>{ratio}% filled</span>
+        <span className="whitespace-nowrap">{ratio}% filled</span>
       </div>
       <div
         className="mt-1.5 h-1.5 w-full rounded-full bg-[var(--color-paper-2)] overflow-hidden"
