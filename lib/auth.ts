@@ -75,6 +75,7 @@ export const auth = betterAuth({
     max: 30,
   },
   trustedOrigins: [
+    baseURL,
     "http://localhost:3000",
     "https://comsats-bulletin.vercel.app",
   ],
