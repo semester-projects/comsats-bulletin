@@ -1,31 +1,33 @@
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
-/* Hallmark · genre: editorial · macrostructure: Ecosystem Index · theme: Newsprint · enrichment: none · nav: N6 · footer: Ft1 */
-/* Audience: COMSATS University Islamabad students · Use case: publish, browse, and RSVP to campus events · Tone: editorial broadsheet */
+/* Hallmark · genre: editorial · macrostructure: Split Studio · theme: Forest Portal (studied-DNA) · enrichment: E2 · nav: N6 · footer: Ft5 */
+/* Audience: COMSATS University Islamabad students · Use case: campus news, events, societies, and RSVP portal · Tone: bold editorial news portal */
 
 @import "tailwindcss";
 
 :root {
-  --color-paper: #f7f4ee;
-  --color-paper-2: #efeae0;
-  --color-surface: #fbf9f5;
-  --color-ink: #1b1916;
-  --color-ink-secondary: #4e4941;
-  --color-ink-muted: #6c665c;
-  --color-rule: #d8d1c5;
-  --color-rule-strong: #1b1916;
-  --color-accent: #9e2a1c;
-  --color-accent-hover: #7f2014;
-  --color-accent-soft: #f3e4e1;
-  --color-ok: #1f5c3a;
-  --color-ok-soft: #e3f0e8;
-  --color-focus: #9e2a1c;
+  --color-paper: #f6f7f6;
+  --color-paper-2: #ecefed;
+  --color-surface: #ffffff;
+  --color-ink: #111917;
+  --color-ink-secondary: #4a5753;
+  --color-ink-muted: #6c7975;
+  --color-rule: #dfe5e2;
+  --color-rule-strong: #111917;
+  --color-accent: #0e3b33;
+  --color-accent-hover: #092923;
+  --color-accent-soft: #e6f0ed;
+  --color-signal: #b83227;
+  --color-ok: #1b6543;
+  --color-ok-soft: #e4f3ec;
+  --color-focus: #0e3b33;
 
-  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-body: var(--font-ibm-plex-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  --radius-control: 6px;
-  --radius-panel: 10px;
+  --radius-control: 999px;
+  --radius-input: 8px;
+  --radius-panel: 16px;
 }
 
 html,
@@ -71,14 +73,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-.double-rule {
-  border-top: 2px solid var(--color-rule-strong);
-  border-bottom: 1px solid var(--color-rule-strong);
-  height: 5px;
-}
-
 .hairline {
   border-color: var(--color-rule);
+}
+
+.double-rule {
+  border-top: 2px solid var(--color-accent);
+  border-bottom: 1px solid var(--color-rule);
+  height: 4px;
 }
 
 .keycap {
@@ -90,7 +92,7 @@ body {
   padding: 0 5px;
   border: 1px solid var(--color-rule);
   border-bottom-width: 2px;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--color-paper);
   color: var(--color-ink-muted);
   font-family: var(--font-mono);
@@ -104,9 +106,9 @@ body {
   top: 8px;
   z-index: 50;
   padding: 8px 14px;
-  background: var(--color-ink);
-  color: var(--color-surface);
-  border-radius: var(--radius-control);
+  background: var(--color-accent);
+  color: #ffffff;
+  border-radius: 8px;
   font-size: 13px;
 }
 
@@ -120,10 +122,10 @@ body {
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 18px;
+    padding: 10px 20px;
     border-radius: var(--radius-control);
     background-color: var(--color-accent);
-    color: #fbf9f5;
+    color: #ffffff;
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
@@ -143,12 +145,31 @@ body {
     cursor: not-allowed;
   }
 
+  .btn-hero-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: var(--radius-control);
+    background-color: #ffffff;
+    color: var(--color-accent);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 140ms ease, transform 100ms ease;
+  }
+
+  .btn-hero-light:hover {
+    background-color: var(--color-accent-soft);
+  }
+
   .btn-quiet {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 10px 16px;
+    padding: 10px 18px;
     border-radius: var(--radius-control);
     border: 1px solid var(--color-rule);
     background-color: var(--color-surface);
@@ -167,9 +188,9 @@ body {
 
 .field-input {
   width: 100%;
-  padding: 9px 12px;
+  padding: 10px 12px;
   font-size: 14px;
-  border-radius: var(--radius-control);
+  border-radius: var(--radius-input);
   border: 1px solid var(--color-rule);
   background-color: var(--color-surface);
   color: var(--color-ink);
@@ -177,12 +198,12 @@ body {
 }
 
 .field-input:focus {
-  border-color: var(--color-ink);
+  border-color: var(--color-accent);
   outline: none;
 }
 
 .field-input[aria-invalid="true"] {
-  border-color: var(--color-accent);
+  border-color: var(--color-signal);
 }
 
 @media print {

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Newsreader } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
 import SiteNav from "@/components/SiteNav";
 import { getServerEdition } from "@/lib/data";
 import "./globals.css";
 
-const newsreader = Newsreader({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-newsreader",
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
 });
 
 const ibmPlexSans = IBM_Plex_Sans({
@@ -25,9 +25,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://comsats-bulletin.vercel.app"),
-  title: "COMSATS Bulletin — Campus Events & Societies",
+  title: "COMSATS Bulletin — Campus News, Events & Societies",
   description:
-    "Department of Computer Science campus events, workshops, and technical society directory at COMSATS University Islamabad.",
+    "Department of Computer Science campus events, workshops, and technical society portal at COMSATS University Islamabad.",
   alternates: {
     types: {
       "application/rss+xml": "/feed.xml",
@@ -45,68 +45,124 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${newsreader.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
+      className={`${spaceGrotesk.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen flex flex-col">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
 
-        {/* N6 Broadsheet Masthead */}
-        <header className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 pt-6 pb-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 text-[13px] text-[var(--color-ink-muted)] font-mono-tab">
-            <span>Islamabad Campus · Park Road</span>
-            <span>{edition}</span>
-          </div>
+        {/* Clean Editorial Portal Header */}
+        <header className="w-full bg-[var(--color-surface)] border-b hairline">
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-4 flex flex-col gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/"
+                  className="font-display text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors whitespace-nowrap"
+                >
+                  COMSATS<span className="text-[var(--color-accent)]">BULLETIN</span>
+                </Link>
+                <span className="hidden xl:inline-block h-4 w-px bg-[var(--color-rule)]" aria-hidden="true" />
+                <span className="hidden xl:inline-block font-mono-tab text-[12px] text-[var(--color-ink-muted)]">
+                  {edition}
+                </span>
+              </div>
 
-          <div className="double-rule mb-5" />
-
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 pb-5 border-b hairline">
-            <div>
-              <Link
-                href="/"
-                className="font-display text-[32px] sm:text-[40px] leading-none tracking-[-0.02em] font-medium text-[var(--color-ink)] hover:text-[var(--color-accent)] transition-colors"
-              >
-                COMSATS Bulletin
-              </Link>
-              <p className="mt-1.5 text-[14px] text-[var(--color-ink-secondary)]">
-                Events, workshops, and technical society notices for Computer Science students
-              </p>
+              <SiteNav />
             </div>
-
-            <SiteNav />
           </div>
         </header>
 
-        <main id="main-content" className="flex-1 w-full max-w-[1200px] mx-auto px-5 sm:px-8 py-6">
+        <main id="main-content" className="flex-1 w-full max-w-[1240px] mx-auto px-5 sm:px-8 py-8">
           {children}
         </main>
 
-        {/* Ft1 Mast-headed Footer with Student Name & Registration Number */}
-        <footer className="w-full max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 pb-8 mt-12">
-          <div className="double-rule mb-5" />
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-[13px] text-[var(--color-ink-secondary)]">
-            <div>
-              <p className="font-display text-[18px] font-medium text-[var(--color-ink)]">
-                COMSATS Bulletin
-              </p>
-              <nav aria-label="Footer navigation" className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[var(--color-ink-muted)]">
-                <Link href="/about" className="hover:text-[var(--color-ink)] whitespace-nowrap">About</Link>
-                <Link href="/contact" className="hover:text-[var(--color-ink)] whitespace-nowrap">Contact</Link>
-                <Link href="/privacy" className="hover:text-[var(--color-ink)] whitespace-nowrap">Privacy Policy</Link>
-                <Link href="/terms" className="hover:text-[var(--color-ink)] whitespace-nowrap">Terms</Link>
-                <a href="/feed.xml" className="hover:text-[var(--color-ink)] whitespace-nowrap">RSS feed</a>
-              </nav>
+        {/* Deep Forest-Green Editorial Portal Footer (SportsReel DNA) */}
+        <footer className="w-full bg-[var(--color-accent)] text-[#eef4f2] mt-16 overflow-hidden">
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-12 pb-8">
+            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 pb-10 border-b border-white/15">
+              <div>
+                <h2 className="font-display text-[30px] sm:text-[36px] font-semibold tracking-[-0.02em] text-white">
+                  Campus Dispatch
+                </h2>
+                <p className="mt-1 text-[14px] text-white/75 max-w-[52ch]">
+                  Create a reader account to track event RSVPs, or subscribe via the live RSS feed.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link href="/signup" className="btn-hero-light">
+                  Create reader account
+                </Link>
+                <a
+                  href="/feed.xml"
+                  className="inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-white/25 text-[14px] font-medium text-white hover:bg-white/10 transition-colors whitespace-nowrap"
+                >
+                  RSS feed
+                </a>
+              </div>
             </div>
 
-            <div className="sm:text-right">
-              <p className="font-medium text-[var(--color-ink)]">
-                Hafiz Muhammad Noor · SP24-BCS-031
-              </p>
-              <p className="mt-0.5 font-mono-tab text-[12px] text-[var(--color-ink-muted)]">
-                Section BCS-6A · COMSATS University Islamabad
-              </p>
+            <div className="py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[14px]">
+              <div>
+                <p className="font-display text-[18px] font-bold tracking-[-0.02em] text-white">
+                  COMSATS BULLETIN
+                </p>
+                <p className="mt-2 text-[13px] text-white/70 leading-relaxed">
+                  Computer Science campus events, workshops, and technical society notices at
+                  COMSATS University Islamabad.
+                </p>
+                <p className="mt-4 font-mono-tab text-[12px] text-white/90">
+                  Hafiz Muhammad Noor · SP24-BCS-031
+                </p>
+                <p className="text-[12px] text-white/65 font-mono-tab">
+                  Section BCS-6A · CSC337
+                </p>
+              </div>
+
+              <div>
+                <h3 className="text-[13px] font-semibold text-white mb-3">Sections</h3>
+                <ul className="space-y-2 text-[13px] text-white/75">
+                  <li><Link href="/" className="hover:text-white">Front page</Link></li>
+                  <li><Link href="/events" className="hover:text-white">Events directory</Link></li>
+                  <li><Link href="/societies" className="hover:text-white">Student societies</Link></li>
+                  <li><Link href="/submit" className="hover:text-white">Publish event</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-[13px] font-semibold text-white mb-3">Account &amp; Desk</h3>
+                <ul className="space-y-2 text-[13px] text-white/75">
+                  <li><Link href="/login" className="hover:text-white">Log in</Link></li>
+                  <li><Link href="/signup" className="hover:text-white">Sign up</Link></li>
+                  <li><Link href="/account" className="hover:text-white">Account settings</Link></li>
+                  <li><Link href="/admin" className="hover:text-white">Organizer desk</Link></li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="text-[13px] font-semibold text-white mb-3">Publication</h3>
+                <ul className="space-y-2 text-[13px] text-white/75">
+                  <li><Link href="/about" className="hover:text-white">About us</Link></li>
+                  <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
+                  <li><Link href="/privacy" className="hover:text-white">Privacy Policy</Link></li>
+                  <li><Link href="/terms" className="hover:text-white">Terms of Service</Link></li>
+                </ul>
+              </div>
             </div>
+
+            <div className="pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-[12px] text-white/65">
+              <span>COMSATS University Islamabad · Park Road Campus</span>
+              <span>Hafiz Muhammad Noor (SP24-BCS-031)</span>
+            </div>
+          </div>
+
+          {/* Oversized subtle broadsheet watermark */}
+          <div
+            aria-hidden="true"
+            className="select-none pointer-events-none font-display font-bold text-center text-[clamp(44px,9vw,128px)] leading-[0.82] tracking-[-0.04em] text-white/[0.06] pb-2"
+          >
+            COMSATS BULLETIN
           </div>
         </footer>
       </body>
