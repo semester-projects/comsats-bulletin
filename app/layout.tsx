@@ -90,12 +90,13 @@ export default function RootLayout({
               <p className="font-display text-[18px] font-medium text-[var(--color-ink)]">
                 COMSATS Bulletin
               </p>
-              <p className="mt-0.5 text-[var(--color-ink-muted)]">
-                CSC337 Advanced Web Technologies ·{" "}
-                <a href="/feed.xml" className="underline hover:text-[var(--color-accent)]">
-                  RSS feed
-                </a>
-              </p>
+              <nav aria-label="Footer navigation" className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-[var(--color-ink-muted)]">
+                <Link href="/about" className="hover:text-[var(--color-ink)] whitespace-nowrap">About</Link>
+                <Link href="/contact" className="hover:text-[var(--color-ink)] whitespace-nowrap">Contact</Link>
+                <Link href="/privacy" className="hover:text-[var(--color-ink)] whitespace-nowrap">Privacy Policy</Link>
+                <Link href="/terms" className="hover:text-[var(--color-ink)] whitespace-nowrap">Terms</Link>
+                <a href="/feed.xml" className="hover:text-[var(--color-ink)] whitespace-nowrap">RSS feed</a>
+              </nav>
             </div>
 
             <div className="sm:text-right">
